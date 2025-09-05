@@ -98,7 +98,7 @@ export function ProviderListItem({ provider, onSelect }: ProviderListItemProps) 
               variant="primary"
               size="sm"
               onClick={(e) => {
-                e.stopPropagation();
+                e?.stopPropagation();
                 // Handle booking
                 console.log('Book appointment with:', provider.name);
               }}
