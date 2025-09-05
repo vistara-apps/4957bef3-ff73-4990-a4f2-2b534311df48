@@ -4,10 +4,12 @@ Find, Understand, and Book Your Healthcare Seamlessly On-Chain.
 
 ## Features
 
-- **Provider Search**: Find in-network healthcare providers by location, specialty, and insurance network
-- **Cost Estimator**: Get personalized cost estimates for medical procedures using AI
-- **Appointment Booking**: Schedule appointments with discovered providers
-- **Insurance Benefits Explainer**: AI-powered translation of complex insurance terms
+- **Provider Search**: Find in-network healthcare providers by location, specialty, and insurance network with real-time filtering
+- **Cost Estimator**: Get personalized cost estimates for medical procedures using AI-powered analysis
+- **Appointment Booking**: Complete appointment scheduling system with provider selection and time slot booking
+- **Insurance Benefits Explainer**: AI-powered translation of complex insurance terms into simple explanations
+- **Dashboard Analytics**: Track your healthcare usage with personalized statistics and insights
+- **Web3 Integration**: Built as a Base Mini App with wallet connectivity and on-chain features
 
 ## Tech Stack
 
@@ -25,12 +27,24 @@ Find, Understand, and Book Your Healthcare Seamlessly On-Chain.
    ```
 
 2. **Set up environment variables**:
-   Create a `.env.local` file with:
+   Copy the example environment file and fill in your values:
+   ```bash
+   cp .env.local.example .env.local
+   ```
+   
+   Required environment variables:
    ```
    NEXT_PUBLIC_ONCHAINKIT_API_KEY=your_onchainkit_api_key
    OPENROUTER_API_KEY=your_openrouter_api_key
    # or
    OPENAI_API_KEY=your_openai_api_key
+   ```
+   
+   Optional (for full functionality):
+   ```
+   NEXT_PUBLIC_SUPABASE_URL=your_supabase_url
+   NEXT_PUBLIC_SUPABASE_ANON_KEY=your_supabase_key
+   NEXT_PUBLIC_PRIVY_APP_ID=your_privy_app_id
    ```
 
 3. **Run the development server**:
@@ -48,12 +62,30 @@ Find, Understand, and Book Your Healthcare Seamlessly On-Chain.
 │   ├── layout.tsx         # Root layout with providers
 │   ├── page.tsx           # Dashboard page
 │   ├── providers/         # Provider search page
+│   ├── appointments/      # Appointment booking page
+│   ├── insurance/         # Insurance benefits explainer
 │   ├── cost-estimate/     # Cost estimator page
 │   └── api/               # API routes
+│       ├── providers/     # Provider search API
+│       ├── appointments/  # Appointment booking API
+│       ├── insurance/     # Insurance explanation API
+│       └── openai/        # Cost estimation API
 ├── components/            # React components
 │   ├── ui/                # Reusable UI components
+│   │   ├── Button.tsx     # Button component
+│   │   ├── Card.tsx       # Card component
+│   │   ├── Input.tsx      # Input component
+│   │   ├── Select.tsx     # Select component
+│   │   ├── LoadingSpinner.tsx # Loading spinner
+│   │   └── ErrorBoundary.tsx  # Error boundary
 │   ├── layout/            # Layout components
+│   │   └── AppShell.tsx   # Main app shell
 │   └── features/          # Feature-specific components
+│       ├── Dashboard.tsx  # Main dashboard
+│       ├── ProviderSearch.tsx # Provider search
+│       ├── AppointmentBooking.tsx # Appointment booking
+│       ├── InsuranceExplainer.tsx # Insurance explainer
+│       └── CostEstimator.tsx # Cost estimator
 ├── lib/                   # Utilities and types
 │   ├── types.ts           # TypeScript type definitions
 │   ├── utils.ts           # Utility functions
