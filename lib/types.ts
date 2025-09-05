@@ -101,7 +101,7 @@ export interface ButtonProps {
   size?: 'sm' | 'md' | 'lg';
   disabled?: boolean;
   loading?: boolean;
-  onClick?: () => void;
+  onClick?: (e?: React.MouseEvent<HTMLButtonElement>) => void;
   children: React.ReactNode;
   className?: string;
   type?: 'button' | 'submit' | 'reset';
@@ -127,7 +127,7 @@ export interface InputProps {
 }
 
 export interface SelectProps {
-  options: { value: string; label: string }[];
+  options: readonly { readonly value: string; readonly label: string }[];
   value?: string;
   onChange?: (value: string) => void;
   placeholder?: string;
